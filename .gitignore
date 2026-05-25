@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+
+# Environment / Secrets
+.env
+
+# Logs
+*.log
+backend.log
+backend_current.log
+logic.log
+
+# Databases (SQLite logs/lock files if any, keep database seed if needed)
+*.db-journal
+*.db-shm
+*.db-wal

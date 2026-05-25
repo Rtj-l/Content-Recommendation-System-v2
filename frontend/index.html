@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFEE | Adaptive Fan Experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=FINAL_MISSION_V22">
+    <!-- Ionicons for icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+</head>
+
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <img src="assets/logo.png" alt="AFEE Logo" class="brand-logo"
+                style="height: 45px; width: auto; cursor: pointer;" id="nav-logo">
+        </div>
+        <div class="nav-actions" style="display: flex; gap: 15px; align-items: center;">
+            <button id="nav-liked" class="btn btn-secondary" style="padding: 8px 15px; border-radius: 20px;"><ion-icon
+                    name="heart-outline"></ion-icon> Liked</button>
+            <button id="nav-filter" class="btn btn-secondary" style="padding: 8px 15px; border-radius: 20px;"><ion-icon
+                    name="options-outline"></ion-icon> Filters</button>
+            <div class="user-profile">
+                <img src="https://ui-avatars.com/api/?name=Ravi&background=00f3ff&color=000" alt="User">
+            </div>
+        </div>
+    </nav>
+
+    <!-- LIVE ANALYTICS HUD (Added V2) -->
+    <!-- NEURO FAB (Toggle) -->
+    <button id="neuro-toggle" class="neuro-fab">
+        <ion-icon name="pulse-outline"></ion-icon>
+        <div class="neuro-fab-pulse"></div>
+    </button>
+
+    <!-- FILTER SIDEBAR -->
+    <div id="filter-sidebar" class="neuro-sidebar left-sidebar" style="right: auto; left: -350px;">
+        <button id="close-filter-sidebar" class="close-sidebar-btn" style="right: 20px;"><ion-icon
+                name="close-outline"></ion-icon></button>
+        <div class="hud-header">FILTERS</div>
+
+        <div class="neuro-grid-section">
+            <div class="neuro-section-title">SELECT GENRES</div>
+            <div id="popup-genre-filters" class="neuro-grid-pills"
+                style="display: flex !important; flex-direction: column !important; gap: 12px !important; margin-top: 20px;">
+                <label style="display:flex; align-items:center; gap:10px; font-weight: 600; cursor:pointer;"><input
+                        type="checkbox" class="genre-checkbox" value="Psychology"
+                        style="width:18px; height:18px; accent-color: var(--primary-blue);"> Psychology</label>
+                <label style="display:flex; align-items:center; gap:10px; font-weight: 600; cursor:pointer;"><input
+                        type="checkbox" class="genre-checkbox" value="Space/Physics"
+                        style="width:18px; height:18px; accent-color: var(--primary-blue);"> Space/Physics</label>
+                <label style="display:flex; align-items:center; gap:10px; font-weight: 600; cursor:pointer;"><input
+                        type="checkbox" class="genre-checkbox" value="Deep History"
+                        style="width:18px; height:18px; accent-color: var(--primary-blue);"> Deep History</label>
+                <label style="display:flex; align-items:center; gap:10px; font-weight: 600; cursor:pointer;"><input
+                        type="checkbox" class="genre-checkbox" value="Philosophy"
+                        style="width:18px; height:18px; accent-color: var(--primary-blue);"> Philosophy</label>
+                <label style="display:flex; align-items:center; gap:10px; font-weight: 600; cursor:pointer;"><input
+                        type="checkbox" class="genre-checkbox" value="Advanced Tech"
+                        style="width:18px; height:18px; accent-color: var(--primary-blue);"> Advanced Tech</label>
+            </div>
+            <button id="apply-filters-btn" class="btn btn-primary" style="margin-top: 30px; width: 100%;">Apply
+                Filters</button>
+            <button id="clear-filters-btn" class="btn btn-secondary" style="margin-top: 10px; width: 100%;">Clear
+                All</button>
+        </div>
+    </div>
+
+    <!-- LIVE ANALYTICS SIDEBAR -->
+    <div id="neuro-sidebar" class="neuro-sidebar">
+        <button id="close-sidebar" class="close-sidebar-btn"><ion-icon name="close-outline"></ion-icon></button>
+        <div class="hud-header">ANALYTICS</div>
+
+        <!-- ANALYTICS TABLE -->
+        <div class="neuro-grid-section">
+            <div class="neuro-table-container">
+                <table class="neuro-table">
+                    <tbody id="stats-table-body">
+                        <tr class="modern-3d-row">
+                            <td><ion-icon name="flame"
+                                    style="color:#ef4444; margin-right:6px; font-size:1.1rem; vertical-align:middle;"></ion-icon>
+                                Engagement Level</td>
+                            <td class="value highlight-text" id="eng-level-text">...</td>
+                        </tr>
+                        <tr class="modern-3d-row">
+                            <td><ion-icon name="planet"
+                                    style="color:#8b5cf6; margin-right:6px; font-size:1.1rem; vertical-align:middle;"></ion-icon>
+                                Active Interest</td>
+                            <td class="value" id="active-interest-text"
+                                style="color: var(--accent-purple); font-weight:800;">...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+    </div>
+
+    <main class="container">
+        <section class="hero-section">
+            <h2 class="section-title" id="main-feed-title">Ready for <span class="neon-text">Action</span>?</h2>
+            <p class="section-subtitle" id="main-feed-subtitle">Curated live for Ravi based on real-time signals.</p>
+        </section>
+
+        <section id="recommendations-container" class="content-grid">
+            <!-- Cards will be injected here by JS -->
+            <div class="loading-state">
+                <div class="spinner"></div> VORTEX INITIALIZING...
+            </div>
+        </section>
+
+        <!-- Content Detail Modal -->
+        <div id="content-modal" class="modal-overlay hidden">
+            <div class="modal-content">
+                <button id="close-modal" class="close-btn"><ion-icon name="close"></ion-icon></button>
+                <div class="modal-body">
+                    <img id="modal-img" src="" alt="" class="modal-hero-img">
+                    <div class="modal-info">
+                        <div class="modal-header">
+                            <h2 id="modal-title">Title</h2>
+                            <button id="modal-like-btn" class="heart-btn"><ion-icon
+                                    name="heart-outline"></ion-icon></button>
+                        </div>
+                        <p id="modal-desc" class="modal-description">Description goes here...</p>
+                        <div class="modal-actions">
+                            <a id="btn-watch" href="#" target="_blank" class="btn btn-primary"><ion-icon
+                                    name="play"></ion-icon> Watch</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app_v2.js?v=FINAL_MISSION_V22"></script>
+</body>
+
+</html>
